@@ -1,0 +1,658 @@
+[
+  {
+    "id": "task01",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 24.0,
+        "video": "media/task01-reference-526336b63d53.mp4",
+        "poster": "media/task01-reference-526336b63d53.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task01-auto-cf19d24cf013.mp4",
+        "poster": "media/task01-auto-cf19d24cf013.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task01-cast_v2-6d5d708220c8.mp4",
+        "poster": "media/task01-cast_v2-6d5d708220c8.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task01-cast_v3-cb48913229ca.mp4",
+        "poster": "media/task01-cast_v3-cb48913229ca.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task01-mocap_v2-4912bb010447.mp4",
+        "poster": "media/task01-mocap_v2-4912bb010447.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task01-topocap-f3378555a0c5.mp4",
+        "poster": "media/task01-topocap-f3378555a0c5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task02",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task02-reference-f42350afd6f0.mp4",
+        "poster": "media/task02-reference-f42350afd6f0.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task02-auto-bb7a8b7cfab1.mp4",
+        "poster": "media/task02-auto-bb7a8b7cfab1.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task02-cast_v2-9cbad42136dd.mp4",
+        "poster": "media/task02-cast_v2-9cbad42136dd.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task02-cast_v3-a338a292296e.mp4",
+        "poster": "media/task02-cast_v3-a338a292296e.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task02-mocap_v2-ba7981eb35e5.mp4",
+        "poster": "media/task02-mocap_v2-ba7981eb35e5.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task02-topocap-4693070e16dc.mp4",
+        "poster": "media/task02-topocap-4693070e16dc.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task03",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task03-reference-93cb53dc1389.mp4",
+        "poster": "media/task03-reference-93cb53dc1389.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task03-auto-abb7fcc9cec4.mp4",
+        "poster": "media/task03-auto-abb7fcc9cec4.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task03-cast_v2-7076d0fb276c.mp4",
+        "poster": "media/task03-cast_v2-7076d0fb276c.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task03-cast_v3-090e892d2278.mp4",
+        "poster": "media/task03-cast_v3-090e892d2278.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task03-mocap_v2-85a089491341.mp4",
+        "poster": "media/task03-mocap_v2-85a089491341.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task03-topocap-80871d2b8634.mp4",
+        "poster": "media/task03-topocap-80871d2b8634.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task04",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task04-reference-28e42a686308.mp4",
+        "poster": "media/task04-reference-28e42a686308.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task04-auto-6200057d217f.mp4",
+        "poster": "media/task04-auto-6200057d217f.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task04-cast_v2-0e104fb945fd.mp4",
+        "poster": "media/task04-cast_v2-0e104fb945fd.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task04-cast_v3-8896d3df28a7.mp4",
+        "poster": "media/task04-cast_v3-8896d3df28a7.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task04-mocap_v2-93a91934fe40.mp4",
+        "poster": "media/task04-mocap_v2-93a91934fe40.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task04-topocap-cfcd33a0833d.mp4",
+        "poster": "media/task04-topocap-cfcd33a0833d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task05",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task05-reference-f29698831db8.mp4",
+        "poster": "media/task05-reference-f29698831db8.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task05-auto-53fcd0267680.mp4",
+        "poster": "media/task05-auto-53fcd0267680.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task05-cast_v2-5694ca9b731d.mp4",
+        "poster": "media/task05-cast_v2-5694ca9b731d.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task05-cast_v3-6b6916831ddd.mp4",
+        "poster": "media/task05-cast_v3-6b6916831ddd.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task05-mocap_v2-7ffbfdad0f70.mp4",
+        "poster": "media/task05-mocap_v2-7ffbfdad0f70.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task05-topocap-3b35fa894fed.mp4",
+        "poster": "media/task05-topocap-3b35fa894fed.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task06",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task06-reference-f0f060c65d63.mp4",
+        "poster": "media/task06-reference-f0f060c65d63.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task06-auto-187033986279.mp4",
+        "poster": "media/task06-auto-187033986279.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task06-cast_v2-5d4a34040639.mp4",
+        "poster": "media/task06-cast_v2-5d4a34040639.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task06-cast_v3-4f850886a3a3.mp4",
+        "poster": "media/task06-cast_v3-4f850886a3a3.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task06-mocap_v2-bc44af36a8dd.mp4",
+        "poster": "media/task06-mocap_v2-bc44af36a8dd.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task06-topocap-e1a70612e796.mp4",
+        "poster": "media/task06-topocap-e1a70612e796.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task07",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task07-reference-e99bcf5c923d.mp4",
+        "poster": "media/task07-reference-e99bcf5c923d.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task07-auto-cfe3f32eb896.mp4",
+        "poster": "media/task07-auto-cfe3f32eb896.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task07-cast_v2-c55ffb7600f1.mp4",
+        "poster": "media/task07-cast_v2-c55ffb7600f1.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task07-cast_v3-62cb3cb547ee.mp4",
+        "poster": "media/task07-cast_v3-62cb3cb547ee.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task07-mocap_v2-15065adc67cf.mp4",
+        "poster": "media/task07-mocap_v2-15065adc67cf.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task07-topocap-160995070039.mp4",
+        "poster": "media/task07-topocap-160995070039.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task08",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task08-reference-1e926c409948.mp4",
+        "poster": "media/task08-reference-1e926c409948.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task08-auto-8846a328a6c3.mp4",
+        "poster": "media/task08-auto-8846a328a6c3.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task08-cast_v2-81fb87101019.mp4",
+        "poster": "media/task08-cast_v2-81fb87101019.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task08-cast_v3-b0054534921f.mp4",
+        "poster": "media/task08-cast_v3-b0054534921f.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task08-mocap_v2-90e3edf2f301.mp4",
+        "poster": "media/task08-mocap_v2-90e3edf2f301.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task08-topocap-89215625791d.mp4",
+        "poster": "media/task08-topocap-89215625791d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task09",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task09-reference-53bbf942946d.mp4",
+        "poster": "media/task09-reference-53bbf942946d.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task09-auto-da035e4be476.mp4",
+        "poster": "media/task09-auto-da035e4be476.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task09-cast_v2-d7bae514e506.mp4",
+        "poster": "media/task09-cast_v2-d7bae514e506.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task09-cast_v3-0343324f790f.mp4",
+        "poster": "media/task09-cast_v3-0343324f790f.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task09-mocap_v2-4a2ba730f449.mp4",
+        "poster": "media/task09-mocap_v2-4a2ba730f449.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task09-topocap-fe090a002926.mp4",
+        "poster": "media/task09-topocap-fe090a002926.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task10",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task10-reference-a8d8bfcdb82e.mp4",
+        "poster": "media/task10-reference-a8d8bfcdb82e.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task10-auto-145f28ffa43b.mp4",
+        "poster": "media/task10-auto-145f28ffa43b.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task10-cast_v2-a00a33141bf1.mp4",
+        "poster": "media/task10-cast_v2-a00a33141bf1.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task10-cast_v3-6df166052d53.mp4",
+        "poster": "media/task10-cast_v3-6df166052d53.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task10-mocap_v2-a62c9879a7e5.mp4",
+        "poster": "media/task10-mocap_v2-a62c9879a7e5.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task10-topocap-ffed679f079a.mp4",
+        "poster": "media/task10-topocap-ffed679f079a.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task11",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task11-reference-1485215d344b.mp4",
+        "poster": "media/task11-reference-1485215d344b.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task11-auto-797215eb9dd2.mp4",
+        "poster": "media/task11-auto-797215eb9dd2.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task11-cast_v2-867fdce8c949.mp4",
+        "poster": "media/task11-cast_v2-867fdce8c949.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task11-cast_v3-0f9d6d201647.mp4",
+        "poster": "media/task11-cast_v3-0f9d6d201647.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task11-mocap_v2-307ae5f2ec4a.mp4",
+        "poster": "media/task11-mocap_v2-307ae5f2ec4a.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task11-topocap-1a0119251fc0.mp4",
+        "poster": "media/task11-topocap-1a0119251fc0.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task12",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task12-reference-b5533c78b94c.mp4",
+        "poster": "media/task12-reference-b5533c78b94c.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task12-auto-9f87ab6babdf.mp4",
+        "poster": "media/task12-auto-9f87ab6babdf.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task12-cast_v2-6bb477d1400a.mp4",
+        "poster": "media/task12-cast_v2-6bb477d1400a.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task12-cast_v3-e196b24448a8.mp4",
+        "poster": "media/task12-cast_v3-e196b24448a8.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task12-mocap_v2-d771d946636f.mp4",
+        "poster": "media/task12-mocap_v2-d771d946636f.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task12-topocap-32f7bfe7f0ef.mp4",
+        "poster": "media/task12-topocap-32f7bfe7f0ef.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task13",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task13-reference-99b8a6349139.mp4",
+        "poster": "media/task13-reference-99b8a6349139.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task13-auto-148afb6c7b0d.mp4",
+        "poster": "media/task13-auto-148afb6c7b0d.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task13-cast_v2-6a9ea4902770.mp4",
+        "poster": "media/task13-cast_v2-6a9ea4902770.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task13-cast_v3-bdd4360ff998.mp4",
+        "poster": "media/task13-cast_v3-bdd4360ff998.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task13-mocap_v2-98d9a2c6cfca.mp4",
+        "poster": "media/task13-mocap_v2-98d9a2c6cfca.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task13-topocap-5ec70ab4b94b.mp4",
+        "poster": "media/task13-topocap-5ec70ab4b94b.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task14",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task14-reference-2d70ee62f140.mp4",
+        "poster": "media/task14-reference-2d70ee62f140.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task14-auto-efb17559cd6c.mp4",
+        "poster": "media/task14-auto-efb17559cd6c.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task14-cast_v2-4dd2d3702282.mp4",
+        "poster": "media/task14-cast_v2-4dd2d3702282.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task14-cast_v3-905a807de4b9.mp4",
+        "poster": "media/task14-cast_v3-905a807de4b9.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task14-mocap_v2-0a5af28a5843.mp4",
+        "poster": "media/task14-mocap_v2-0a5af28a5843.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task14-topocap-44787dd5ca0b.mp4",
+        "poster": "media/task14-topocap-44787dd5ca0b.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task15",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task15-reference-14ae8e49a459.mp4",
+        "poster": "media/task15-reference-14ae8e49a459.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task15-auto-4c111bf42f1e.mp4",
+        "poster": "media/task15-auto-4c111bf42f1e.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task15-cast_v2-7c0bb3402e6a.mp4",
+        "poster": "media/task15-cast_v2-7c0bb3402e6a.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task15-cast_v3-87c64db3a111.mp4",
+        "poster": "media/task15-cast_v3-87c64db3a111.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task15-mocap_v2-30a8392bea0d.mp4",
+        "poster": "media/task15-mocap_v2-30a8392bea0d.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task15-topocap-32897a0b0fcc.mp4",
+        "poster": "media/task15-topocap-32897a0b0fcc.jpg"
+      }
+    ]
+  },
+  {
+    "id": "task16",
+    "clips": [
+      {
+        "label": "Reference video",
+        "fps": 30.0,
+        "video": "media/task16-reference-514b3d4c1f09.mp4",
+        "poster": "media/task16-reference-514b3d4c1f09.jpg"
+      },
+      {
+        "label": "AnimBridge-Auto",
+        "fps": 30.0,
+        "video": "media/task16-auto-c86b4f84082e.mp4",
+        "poster": "media/task16-auto-c86b4f84082e.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv2)",
+        "fps": 30.0,
+        "video": "media/task16-cast_v2-dbc3f968a9ed.mp4",
+        "poster": "media/task16-cast_v2-dbc3f968a9ed.jpg"
+      },
+      {
+        "label": "CAST-B (DINOv3)",
+        "fps": 30.0,
+        "video": "media/task16-cast_v3-6bcb7cf310bd.mp4",
+        "poster": "media/task16-cast_v3-6bcb7cf310bd.jpg"
+      },
+      {
+        "label": "MoCapAnything V2",
+        "fps": 30.0,
+        "video": "media/task16-mocap_v2-4ddb00b95187.mp4",
+        "poster": "media/task16-mocap_v2-4ddb00b95187.jpg"
+      },
+      {
+        "label": "TopoCap",
+        "fps": 30.0,
+        "video": "media/task16-topocap-8164783cddc4.mp4",
+        "poster": "media/task16-topocap-8164783cddc4.jpg"
+      }
+    ]
+  }
+]

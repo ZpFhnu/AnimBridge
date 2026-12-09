@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnimBridge | Fully Automatic Comparison</title>
+  <style>
+    :root{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--text:#111827;--muted:#667085;--line:#e4e7ec;--accent:#3157d5}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,sans-serif}
+    main{width:min(1690px,calc(100% - 40px));margin:28px auto}
+    header,section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,30px);box-shadow:0 4px 16px rgba(16,24,40,.05)}
+    header,.task{margin-bottom:16px}
+    a{color:var(--accent);font-weight:600}
+    h1{margin:.45rem 0 .2rem;font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;letter-spacing:-.035em}
+    p{margin:.4rem 0 0;color:var(--muted)}
+    .controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .timeline{display:flex;align-items:center;gap:8px;flex:1;min-width:min(100%,220px);max-width:640px}
+    .timeline input{flex:1;min-width:80px;accent-color:var(--accent)}
+    .timeline output{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+    h2{margin:0;font-size:1.25rem}
+    button{font:inherit;color:inherit;background:#fff;border:1px solid #d0d5dd;border-radius:8px;padding:6px 10px}
+    button{cursor:pointer}
+    button:disabled{cursor:default;opacity:.48}
+    button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+    figure{min-width:0;margin:0;padding:9px;border:1px solid var(--line);background:#f8fafc;border-radius:11px}
+    figcaption{font-size:.89rem;font-weight:650;margin-bottom:6px;min-height:2.5em;display:flex;align-items:center}
+    video{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:white;border-radius:7px}
+    .reference video{background:black}
+    [role=status]:empty{display:none}
+    @media(max-width:1150px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:540px){main{width:calc(100% - 20px);margin:10px auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}figure{padding:6px}figcaption{font-size:.8rem}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../index.html">← AnimBridge user study results</a>
+    <h1>Fully Automatic Comparison</h1>
+    <p>Compare AnimBridge-Auto and four automatic baselines using the same reference motion for each task.</p>
+  </header>
+  <div id="tasks" aria-label="Task videos"></div>
+  <p id="status" role="status">Loading videos…</p>
+  <noscript>Enable JavaScript to view the comparison videos.</noscript>
+</main>
+<script>
+  const list=document.querySelector("#tasks");
+  const status=document.querySelector("#status");
+  const frameCount=64;
+  const preloadNearby=new IntersectionObserver((entries,observer)=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      entry.target.querySelectorAll("video").forEach(video=>{video.preload="auto";});
+      observer.unobserve(entry.target);
+    }
+  },{rootMargin:"300px"});
+
+  function renderTask(task){
+    const section=document.createElement("section");
+    section.id=task.id;
+    section.className="task";
+    const controls=document.createElement("div"), heading=document.createElement("h2");
+    const button=document.createElement("button"), grid=document.createElement("div");
+    const timeline=document.createElement("div"), slider=document.createElement("input");
+    const position=document.createElement("output");
+    const message=document.createElement("p");
+    heading.textContent="Task "+task.id.slice(-2);
+    controls.className="controls";
+    button.type="button";
+    button.className="primary";
+    button.textContent="Play all";
+    button.setAttribute("aria-label","Play all videos for "+heading.textContent);
+    timeline.className="timeline";
+    Object.assign(slider,{type:"range",min:0,max:frameCount-1,value:0,step:1,id:task.id+"-frame"});
+    slider.setAttribute("aria-label","Video frame for "+heading.textContent);
+    position.setAttribute("for",slider.id);
+    timeline.append(slider,position);
+    grid.className="grid";
+    message.setAttribute("role","status");
+    controls.append(heading,timeline,button);
+    section.append(controls,grid,message);
+
+    const videos=task.clips.map((clip,index)=>{
+      const card=document.createElement("figure"), label=document.createElement("figcaption");
+      const video=document.createElement("video");
+      if(index===0)card.className="reference";
+      label.textContent=clip.label;
+      video.setAttribute("aria-label",heading.textContent+" · "+clip.label);
+      video.controls=true;
+      video.muted=true;
+      video.playsInline=true;
+      video.preload="none";
+      video.poster=clip.poster;
+      video.src=clip.video;
+      video.addEventListener("error",()=>{message.textContent=clip.label+" could not be loaded.";});
+      card.append(label,video);
+      grid.append(card);
+      return video;
+    });
+
+    const update=()=>{
+      const label=videos.some(video=>!video.paused&&!video.ended)?"Pause all":"Play all";
+      button.textContent=label;
+      button.setAttribute("aria-label",label+" videos for "+heading.textContent);
+    };
+    for(const video of videos){
+      for(const event of ["play","pause","ended"])video.addEventListener(event,update);
+    }
+    const reference=videos[0], referenceRate=task.clips[0].fps;
+    let selectedFrame=0;
+    let generation=0;
+    function markFrame(index){
+      selectedFrame=index;
+      slider.value=index;
+      position.value=(index+1)+" / "+frameCount;
+      slider.setAttribute("aria-valuetext","Frame "+(index+1)+" of "+frameCount);
+    }
+    function seekFrame(index){
+      videos.forEach((video,i)=>{
+        video.currentTime=(index ? index+.25 : 0)/task.clips[i].fps;
+      });
+      markFrame(index);
+    }
+    markFrame(0);
+    slider.oninput=()=>{
+      generation++;
+      const index=Number(slider.value);
+      videos.forEach(video=>{video.pause();if(video.preload==="none")video.preload="auto";});
+      seekFrame(index);
+      update();
+    };
+    reference.addEventListener("timeupdate",()=>{
+      if(!reference.paused&&!reference.seeking)
+        markFrame(Math.min(frameCount-1,Math.floor(reference.currentTime*referenceRate+.0001)));
+    });
+    button.onclick=async()=>{
+      const request=++generation;
+      if(videos.some(video=>!video.paused&&!video.ended)){
+        videos.forEach(video=>video.pause());
+        update();
+        return;
+      }
+      message.textContent="";
+      if(reference.ended)seekFrame(0);
+      else seekFrame(selectedFrame);
+      const results=await Promise.allSettled(videos.map(async(video,index)=>{
+        video.playbackRate=referenceRate/task.clips[index].fps;
+        await video.play();
+      }));
+      if(request===generation&&results.some(result=>result.status==="rejected"))
+        message.textContent="A video could not start. Use its individual controls to retry.";
+      update();
+    };
+    return section;
+  }
+
+  async function initialize(){
+    const response=await fetch("tasks.json");
+    if(!response.ok)throw new Error("The task list could not be loaded.");
+    const tasks=await response.json();
+    list.replaceChildren(...tasks.map(renderTask));
+    Array.from(list.children,section=>preloadNearby.observe(section));
+    status.textContent="";
+    if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+  initialize().catch(error=>{status.textContent=error.message;});
+</script>
+</body>
+</html>
