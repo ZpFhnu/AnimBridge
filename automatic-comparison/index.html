@@ -39,7 +39,9 @@
     .long-sequence-note{font-size:.875rem}
     @media(max-width:680px){.long-sequence-grid{grid-template-columns:1fr}}
 
-</style>
+.long-sequence-pair{display:grid;gap:6px;margin-top:8px}
+    .long-sequence-pair span{font-size:.875rem}
+  </style>
 </head>
 <body>
 <main>
@@ -57,18 +59,33 @@
     <div class="long-sequence-grid">
       <figure>
         <figcaption>Task 08 · 112 frames</figcaption>
-        <video controls muted playsinline preload="metadata" aria-label="Task 08, 112 frames" src="long-sequences/task08.mp4"></video>
+        <div class="long-sequence-pair">
+          <span>Reference Video</span>
+          <video class="long-reference" controls muted playsinline preload="metadata" aria-label="Task 08 reference video" src="long-sequences/task08-reference.mp4"></video>
+          <span>AnimBridge-Auto · Overlap + Blending</span>
+          <video class="long-output" muted playsinline preload="metadata" aria-label="Task 08 automatic result, 112 frames" src="long-sequences/task08.mp4"></video>
+        </div>
       </figure>
       <figure>
         <figcaption>Task 09 · 88 frames</figcaption>
-        <video controls muted playsinline preload="metadata" aria-label="Task 09, 88 frames" src="long-sequences/task09.mp4"></video>
+        <div class="long-sequence-pair">
+          <span>Reference Video</span>
+          <video class="long-reference" controls muted playsinline preload="metadata" aria-label="Task 09 reference video" src="long-sequences/task09-reference.mp4"></video>
+          <span>AnimBridge-Auto · Overlap + Blending</span>
+          <video class="long-output" muted playsinline preload="metadata" aria-label="Task 09 automatic result, 88 frames" src="long-sequences/task09.mp4"></video>
+        </div>
       </figure>
       <figure>
         <figcaption>Task 13 · 200 frames</figcaption>
-        <video controls muted playsinline preload="metadata" aria-label="Task 13, 200 frames" src="long-sequences/task13.mp4"></video>
+        <div class="long-sequence-pair">
+          <span>Reference Video</span>
+          <video class="long-reference" controls muted playsinline preload="metadata" aria-label="Task 13 reference video" src="long-sequences/task13-reference.mp4"></video>
+          <span>AnimBridge-Auto · Overlap + Blending</span>
+          <video class="long-output" muted playsinline preload="metadata" aria-label="Task 13 automatic result, 200 frames" src="long-sequences/task13.mp4"></video>
+        </div>
       </figure>
     </div>
-    <p class="long-sequence-note">Task 13 shows the first 200 frames of a 248-frame automatic fit.</p>
+    <p class="long-sequence-note">Use the reference video controls to play, pause, or seek both videos in a pair. Task 13 shows the first 200 frames of a 248-frame automatic fit.</p>
   </section>
 </main>
 <script>
@@ -192,6 +209,25 @@
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
   initialize().catch(error=>{status.textContent=error.message;});
+</script>
+<script>
+  document.querySelectorAll(".long-sequence-pair").forEach(pair => {
+    const reference = pair.querySelector(".long-reference");
+    const output = pair.querySelector(".long-output");
+    const sync = (tolerance = 0.12) => {
+      if (output.readyState && Math.abs(output.currentTime - reference.currentTime) > tolerance) {
+        output.currentTime = reference.currentTime;
+      }
+    };
+    const play = () => { sync(0); output.play().catch(() => {}); };
+    reference.addEventListener("play", play);
+    reference.addEventListener("pause", () => output.pause());
+    reference.addEventListener("ended", () => output.pause());
+    reference.addEventListener("seeking", () => sync(0));
+    reference.addEventListener("timeupdate", () => sync());
+    reference.addEventListener("ratechange", () => { output.playbackRate = reference.playbackRate; });
+    output.addEventListener("loadedmetadata", () => { sync(0); if (!reference.paused) play(); });
+  });
 </script>
 </body>
 </html>
