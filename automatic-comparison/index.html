@@ -32,7 +32,14 @@
     [role=status]:empty{display:none}
     @media(max-width:1150px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:540px){main{width:calc(100% - 20px);margin:10px auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}figure{padding:6px}figcaption{font-size:.8rem}}
-  </style>
+      .long-sequence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .long-sequence-grid figure{margin:0}
+    .long-sequence-grid figcaption{font-weight:600;margin-bottom:6px}
+    .long-sequence-grid video{background:black}
+    .long-sequence-note{font-size:.875rem}
+    @media(max-width:680px){.long-sequence-grid{grid-template-columns:1fr}}
+
+</style>
 </head>
 <body>
 <main>
@@ -44,6 +51,25 @@
   <div id="tasks" aria-label="Task videos"></div>
   <p id="status" role="status">Loading videos…</p>
   <noscript>Enable JavaScript to view the comparison videos.</noscript>
+  <section class="task" id="long-sequences" aria-labelledby="long-sequences-title">
+    <h2 id="long-sequences-title">Long-Sequence Examples</h2>
+    <p>These AnimBridge-Auto results were generated fully automatically, without any human interaction or manual editing. For sequences longer than 64 frames, overlapping 64-frame windows are used to predict surface trajectories. The trajectories are blended in the overlap regions before skeletal motion is fitted across the full sequence.</p>
+    <div class="long-sequence-grid">
+      <figure>
+        <figcaption>Task 08 · 112 frames</figcaption>
+        <video controls muted playsinline preload="metadata" aria-label="Task 08, 112 frames" src="long-sequences/task08.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Task 09 · 88 frames</figcaption>
+        <video controls muted playsinline preload="metadata" aria-label="Task 09, 88 frames" src="long-sequences/task09.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Task 13 · 200 frames</figcaption>
+        <video controls muted playsinline preload="metadata" aria-label="Task 13, 200 frames" src="long-sequences/task13.mp4"></video>
+      </figure>
+    </div>
+    <p class="long-sequence-note">Task 13 shows the first 200 frames of a 248-frame automatic fit.</p>
+  </section>
 </main>
 <script>
   const list=document.querySelector("#tasks");
